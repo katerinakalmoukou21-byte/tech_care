@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Care</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #eeeeee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Inter, Arial, sans-serif;
+    color: #333333;
+}
+
+.phone {
+    width: min(440px, 92vw, calc((100vh - 24px) * 0.46025));
+    aspect-ratio: 440 / 956;
+    background: #CBD8E7;
+    border: 6px solid #202020;
+    border-radius: 55px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* STATUS BAR */
+
+.status-bar {
+    height: 65px;
+    flex-shrink: 0;
+    padding: 25px 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 14px;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.notch {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 105px;
+    height: 30px;
+    background: #000;
+    border-radius: 20px;
+}
+
+.status-icons {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-icons svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* SCREENS */
+
+.screen {
+    display: none;
+    flex: 1;
+    min-height: 0;
+    padding: 8px 24px 15px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.screen::-webkit-scrollbar {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.brand {
+    color: #21518A;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-title {
+    color: #477BB9;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.intro {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* HOME */
+
+.home-subtitle {
+    color: #477BB9;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 13px;
+}
+
+.home-description {
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 24px;
+}
+
+.home-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.home-card {
+    width: 100%;
+    min-height: 88px;
+    background: #fff;
+    border: none;
+    border-radius: 45px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 12px 20px;
+    gap: 17px;
+    cursor: pointer;
+    color: #333;
+}
+
+.home-card .icon {
+    color: #477BB9;
+    font-size: 23px;
+    width: 25px;
+    text-align: center;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.card-description {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+/* SERVICES */
+
+.services-intro {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 35px;
+}
+
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 45px;
+    min-height: 125px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.service-icon {
+    color: #477BB9;
+    font-size: 23px;
+    min-width: 25px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.service-card p {
+    font-size: 12px;
+    line-height: 1.3;
+    margin-bottom: 7px;
+}
+
+.more {
+    color: #477BB9;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* REQUEST */
+
+.form-section {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-control {
+    width: 100%;
+    background: #fff;
+    border: none;
+    border-radius: 13px;
+    padding: 13px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #333;
+    outline-color: #477BB9;
+}
+
+textarea.form-control {
+    height: 105px;
+    resize: none;
+}
+
+.priority-options {
+    display: flex;
+    gap: 7px;
+}
+
+.priority {
+    flex: 1;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 3px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.priority.selected {
+    outline: 2px solid #477BB9;
+}
+
+.priority.low {
+    color: #3BA66B;
+}
+
+.priority.medium {
+    color: #E5A12B;
+}
+
+.priority.high {
+    color: #D84B4B;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background: #477BB9;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 3px;
+}
+
+.form-message {
+    display: none;
+    background: #fff;
+    padding: 12px;
+    border-radius: 12px;
+    color: #21518A;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* MAP */
+
+.search-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.search-box span {
+    color: #777;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+.map-container {
+    height: 280px;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 22px;
+    background: #E9F0E8;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.location-carousel {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 17px;
+}
+
+.location-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.3s ease;
+}
+
+.location-card {
+    flex: 0 0 100%;
+    min-width: 100%;
+    width: 100%;
+    background: white;
+    border-radius: 17px;
+    padding: 17px;
+    box-sizing: border-box;
+}
+
+/* ΕΙΚΟΝΙΔΙΑ ΚΑΡΤΑΣ ΣΗΜΕΙΟΥ - 16x16 PX ΟΠΩΣ ΣΤΟ FIGMA */
+.location-card-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    flex: 0 0 16px;
+    vertical-align: -3px;
+    margin-right: 7px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.location-tool-icon {
+    color: #262626;
+}
+
+.location-pin-icon {
+    color: #404040;
+}
+
+.location-clock-icon {
+    color: #404040;
+}
+
+.location-card h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.location-card p {
+    font-size: 12px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.location-status {
+    color: #3BA66B;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.location-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.location-actions button {
+    flex: 1;
+    border: 1px solid #477BB9;
+    border-radius: 20px;
+    background: white;
+    color: #477BB9;
+    padding: 9px 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.location-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 0 12px;
+}
+
+.location-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #B7CBE0;
+    cursor: pointer;
+}
+
+.location-dot.active {
+    background: #477BB9;
+    transform: scale(1.2);
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    height: 76px;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 40px;
+    margin: 0 18px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px;
+}
+
+.nav-item {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.nav-icon {
+    font-size: 21px;
+}
+
+.nav-item.active {
+    color: #477BB9;
+    font-weight: 700;
+}
+
+.home-indicator {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 5px;
+    background: #171717;
+    border-radius: 10px;
+}
+
+/* SMALL SCREENS */
+
+@media (max-height: 650px) {
+    .status-bar {
+        height: 55px;
+    }
+
+    .bottom-nav {
+        height: 65px;
+        margin-bottom: 12px;
+    }
+        .screen {
+        padding-top: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <span>10:10</span>
+
+        <div class="notch"></div>
+
+        <div class="status-icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2">
+                <path d="M4 19V16 M9 19V12 M14 19V8 M19 19V4"/>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 8.5a14.5 14.5 0 0 1 19 0"/>
+                <path d="M5.5 12a10 10 0 0 1 13 0"/>
+                <path d="M8.8 15.5a5 5 0 0 1 6.4 0"/>
+                <circle cx="12" cy="19" r="1" fill="#333" stroke="none"/>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8">
+                <rect x="2" y="6" width="18" height="12" rx="2"/>
+                <path d="M22 10V14"/>
+                <rect x="4" y="8" width="13" height="8" rx="1" fill="#333"/>
+            </svg>
+                    </div>
+    </div>
+
+    <!-- HOME SCREEN -->
+    <main class="screen active" id="home">
+
+        <div class="brand">Tech care.</div>
+
+        <div class="home-subtitle">
+            Τεχνική υποστήριξη, χωρίς καθυστερήσεις.
+        </div>
+
+        <p class="home-description">
+            Ανακάλυψε υπηρεσίες συντήρησης και τεχνικής
+            υποστήριξης για τον βιομηχανικό σου εξοπλισμό.
+        </p>
+
+        <h2 class="section-title">Οι υπηρεσίες μας</h2>
+
+        <div class="home-cards">
+
+            <button class="home-card" onclick="showScreen('services')">
+                <span class="icon">⚙</span>
+                <span>
+                    <div class="card-title">Προληπτική συντήρηση</div>
+                    <div class="card-description">Πρόληψη βλαβών</div>
+                </span>
+            </button>
+
+            <button class="home-card" onclick="showScreen('services')">
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" width="23" height="23"
+                         fill="none" stroke="#477BB9" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14.7 6.3a5.5 5.5 0 0 0-7.1 7.1l-5 5a2 2 0 0 0 2.8 2.8l5-5a5.5 5.5 0 0 0 7.1-7.1L14 12l-2-2z"/>
+                    </svg>
+                </span>
+                <span>
+                    <div class="card-title">Επισκευές</div>
+                    <div class="card-description">Αποκατάσταση βλαβών</div>
+                </span>
+            </button>
+
+            <button class="home-card" onclick="showScreen('services')">
+                <span class="icon">⌕</span>
+                <span>
+                    <div class="card-title">Τεχνική διάγνωση</div>
+                    <div class="card-description">Έλεγχος εξοπλισμού</div>
+                </span>
+            </button>
+
+            <button class="home-card" onclick="showScreen('map')">
+                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                <span>
+                    <div class="card-title">Σημεία εξυπηρέτησης</div>
+                    <div class="card-description">Βρες τεχνική υποστήριξη</div>
+                </span>
+            </button>
+
+        </div>
+    </main>
+
+    <!-- SERVICES SCREEN -->
+    <main class="screen" id="services">
+
+        <div class="brand">Tech care.</div>
+
+        <h1 class="page-title">Υπηρεσίες Συντήρησης</h1>
+
+        <p class="services-intro">
+            Βρες την κατάλληλη υπηρεσία για τον εξοπλισμό σου.
+        </p>
+
+        <h2 class="section-title">Οι υπηρεσίες μας</h2>
+
+        <div class="service-list">
+
+            <div class="service-card">
+                <span class="service-icon">⚙</span>
+                <div>
+                    <h3>Προληπτική συντήρηση</h3>
+                    <p>
+                        Πρόληψη βλαβών και τακτικός έλεγχος
+                        βιομηχανικού εξοπλισμού.
+                    </p>
+                    <button class="more" onclick="openRequest('Προληπτική συντήρηση')">
+                        Μάθε περισσότερα →
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">
+                    <svg viewBox="0 0 24 24" width="23" height="23"
+                         fill="none" stroke="#477BB9" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M14.7 6.3a5.5 5.5 0 0 0-7.1 7.1l-5 5a2 2 0 0 0 2.8 2.8l5-5a5.5 5.5 0 0 0 7.1-7.1L14 12l-2-2z"/>
+                    </svg>
+                </span>
+                <div>
+                    <h3>Επισκευές</h3>
+                    <p>
+                        Αποκατάσταση βλαβών και τεχνικές
+                        εργασίες εξοπλισμού.
+                    </p>
+                    <button class="more" onclick="openRequest('Επισκευές')">
+                        Μάθε περισσότερα →
+                    </button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">⌕</span>
+                <div>
+                    <h3>Τεχνική διάγνωση</h3>
+                    <p>
+                        Έλεγχος εξοπλισμού και εντοπισμός
+                        προβλημάτων.
+                    </p>
+                    <button class="more" onclick="openRequest('Τεχνική διάγνωση')">
+                        Μάθε περισσότερα →
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- REQUEST SCREEN -->
+    <main class="screen" id="request">
+
+        <div class="brand">Tech care.</div>
+
+        <h1 class="page-title">Αίτημα Υποστήριξης</h1>
+
+        <p class="intro">
+            Συμπλήρωσε τη φόρμα για να ζητήσεις τεχνική υποστήριξη.
+        </p>
+
+        <form id="requestForm">
+
+            <div class="form-section">
+                <label class="form-label" for="equipment">
+                    Τύπος εξοπλισμού
+                </label>
+
+                <select class="form-control" id="equipment" required>
+                    <option value="">Επίλεξε εξοπλισμό</option>
+                    <option>Μηχανήματα παραγωγής</option>
+                    <option>Ηλεκτρολογικός εξοπλισμός</option>
+                    <option>Βιομηχανικοί κινητήρες</option>
+                    <option>Άλλο</option>
+                </select>
+            </div>
+
+            <div class="form-section">
+                <label class="form-label" for="problem">
+                    Περιγραφή προβλήματος
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="problem"
+                    placeholder="Περιέγραψε τη βλάβη που αντιμετωπίζεις..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-section">
+                <label class="form-label">Προτεραιότητα</label>
+
+                <div class="priority-options">
+                    <button type="button" class="priority low"
+                        onclick="selectPriority(this)">Χαμηλή</button>
+
+                    <button type="button" class="priority medium selected"
+                        onclick="selectPriority(this)">Μέτρια</button>
+
+                    <button type="button" class="priority high"
+                        onclick="selectPriority(this)">Υψηλή</button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <label class="form-label" for="fullname">
+                    Στοιχεία επικοινωνίας
+                </label>
+
+                <input
+                    class="form-control"
+                    id="fullname"
+                    type="text"
+                    placeholder="Ονοματεπώνυμο"
+                    required
+                >
+            </div>
+
+            <div class="form-section">
+                <input
+                    class="form-control"
+                    id="phoneNumber"
+                    type="tel"
+                    placeholder="Τηλέφωνο επικοινωνίας"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-button">
+                Υποβολή αιτήματος
+            </button>
+
+            <div class="form-message" id="formMessage">
+                Το αίτημά σου καταχωρήθηκε στο δοκιμαστικό περιβάλλον!
+            </div>
+
+        </form>
+    </main>
+
+    <!-- MAP SCREEN -->
+    <main class="screen" id="map">
+
+        <div class="brand">Tech care.</div>
+
+        <h1 class="page-title">Σημεία εξυπηρέτησης</h1>
+
+        <p class="intro">
+            Βρες το πλησιέστερο σημείο τεχνικής υποστήριξης.
+        </p>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="text"
+                id="mapSearch"
+                placeholder="Αναζήτηση περιοχής ή σημείου..."
+                oninput="searchLocations()"
+            >
+        </div>
+
+        <div class="map-container">
+            <iframe
+                id="techCareMap"
+                src="https://maps.google.com/maps?q=Peristeri%20Kifisou%20130%20Greece&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                title="Χάρτης σημείου εξυπηρέτησης Tech Care">
+            </iframe>
+        </div>
+
+        <div class="location-carousel">
+            <div class="location-track" id="locationTrack">
+
+                <!-- ΠΡΩΤΟ ΣΗΜΕΙΟ ΕΞΥΠΗΡΕΤΗΣΗΣ -->
+                <div class="location-card">
+                    <h3><svg class="location-card-icon location-tool-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/><path d="m3.1 12.9.1-.1"/></svg>Κέντρο τεχνικής εξυπηρέτησης 1</h3>
+                    <p><svg class="location-card-icon location-pin-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>Λεωφ. Κηφισού 130, Περιστέρι</p>
+                    <p><svg class="location-card-icon location-clock-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.3v4l2.7 1.6"/></svg>Δευτέρα – Παρασκευή, 8:00 - 18:00</p>
+                    <span class="location-status">● Διαθέσιμο</span>
+
+                    <div class="location-actions">
+                        <button type="button" onclick="openServiceDirections(0)">
+                            ➤ Οδηγίες
+                        </button>
+                        <button type="button" onclick="selectServiceLocation(0)">
+                            Επιλογή σημείου
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ΔΕΥΤΕΡΟ ΣΗΜΕΙΟ ΕΞΥΠΗΡΕΤΗΣΗΣ -->
+                <div class="location-card">
+                    <h3><svg class="location-card-icon location-tool-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/><path d="m3.1 12.9.1-.1"/></svg>Κέντρο τεχνικής εξυπηρέτησης 2</h3>
+                    <p><svg class="location-card-icon location-pin-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>Κ. Βάρναλη 76-78, Πετρούπολη</p>
+                    <p><svg class="location-card-icon location-clock-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.3v4l2.7 1.6"/></svg>Δευτέρα – Παρασκευή, 8:00 - 18:00</p>
+                    <span class="location-status">● Διαθέσιμο</span>
+
+                    <div class="location-actions">
+                        <button type="button" onclick="openServiceDirections(1)">
+                            ➤ Οδηγίες
+                        </button>
+                        <button type="button" onclick="selectServiceLocation(1)">
+                            Επιλογή σημείου
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ΔΥΟ ΤΕΛΙΤΣΕΣ ΟΠΩΣ ΣΤΟ FIGMA -->
+        <div class="location-dots">
+            <button type="button" class="location-dot active"
+                id="locationDot0" aria-label="Πρώτο σημείο"
+                onclick="showLocationCard(0)"></button>
+            <button type="button" class="location-dot"
+                id="locationDot1" aria-label="Δεύτερο σημείο"
+                onclick="showLocationCard(1)"></button>
+        </div>
+
+        <div class="form-message" id="selectedLocationCard" style="display:none;">
+            Επιλέχθηκε: <span id="selectedLocationText"></span>
+        </div>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" id="nav-home"
+            onclick="showScreen('home')">
+            <span class="nav-icon">⌂</span>
+            <span>Αρχική</span>
+        </button>
+
+        <button class="nav-item" id="nav-services"
+            onclick="showScreen('services')">
+            <span class="nav-icon">⚙</span>
+            <span>Υπηρεσίες</span>
+        </button>
+
+        <button class="nav-item" id="nav-request"
+            onclick="showScreen('request')">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9zM8.5 12h7M8.5 16h7"/></svg></span>
+            <span>Αιτήματα</span>
+        </button>
+
+        <button class="nav-item" id="nav-map"
+            onclick="showScreen('map')">
+            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span>Χάρτης</span>
+        </button>
+
+    </nav>
+
+    <div class="home-indicator"></div>
+
+</div>
+
+<script>
+
+// ΕΝΑΛΛΑΓΗ ΟΘΟΝΩΝ
+
+function showScreen(screenName) {
+
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(screenName).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    document.getElementById('nav-' + screenName).classList.add('active');
+}
+
+// ΜΕΤΑΒΑΣΗ ΑΠΟ ΥΠΗΡΕΣΙΑ ΣΕ ΑΙΤΗΜΑ
+
+function openRequest(serviceName) {
+    showScreen('request');
+
+    const problem = document.getElementById('problem');
+    problem.value = 'Ενδιαφέρομαι για: ' + serviceName + '. ';
+}
+
+// ΕΠΙΛΟΓΗ ΠΡΟΤΕΡΑΙΟΤΗΤΑΣ
+
+function selectPriority(button) {
+
+    document.querySelectorAll('.priority').forEach(item => {
+        item.classList.remove('selected');
+    });
+
+    button.classList.add('selected');
+}
+
+// ΥΠΟΒΟΛΗ ΦΟΡΜΑΣ
+
+document.getElementById('requestForm').addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    document.getElementById('formMessage').style.display = 'block';
+
+});
+
+// ΣΗΜΕΙΑ ΕΞΥΠΗΡΕΤΗΣΗΣ
+
+const serviceLocations = [
+    {
+        name: 'Κέντρο τεχνικής εξυπηρέτησης 1',
+        address: 'Λεωφόρος Κηφισού 130, Περιστέρι, Ελλάδα',
+        shortAddress: 'Λεωφ. Κηφισού 130, Περιστέρι'
+    },
+    {
+        name: 'Κέντρο τεχνικής εξυπηρέτησης 2',
+        address: 'Κώστα Βάρναλη 76-78, Πετρούπολη, Ελλάδα',
+        shortAddress: 'Κ. Βάρναλη 76-78, Πετρούπολη'
+    }
+];
+
+// ΕΝΑΛΛΑΓΗ ΚΑΡΤΑΣ ΚΑΙ ΔΙΕΥΘΥΝΣΗΣ ΧΑΡΤΗ
+
+function showLocationCard(index) {
+
+    if (index < 0 || index >= serviceLocations.length) return;
+
+    const track = document.getElementById('locationTrack');
+    const map = document.getElementById('techCareMap');
+
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+
+    document.getElementById('locationDot0')
+        .classList.toggle('active', index === 0);
+    document.getElementById('locationDot1')
+        .classList.toggle('active', index === 1);
+
+    const mapAddress = encodeURIComponent(serviceLocations[index].address);
+    map.src = 'https://maps.google.com/maps?q=' + mapAddress + '&output=embed';
+}
+
+// ΑΝΟΙΓΜΑ ΟΔΗΓΙΩΝ ΣΤΟ GOOGLE MAPS
+
+function openServiceDirections(index) {
+
+    const location = serviceLocations[index];
+    if (!location) return;
+
+    const destination = encodeURIComponent(location.address);
+    window.open(
+        'https://www.google.com/maps/dir/?api=1&destination=' + destination,
+        '_blank'
+    );
+}
+
+// ΕΠΙΛΟΓΗ ΣΗΜΕΙΟΥ ΕΞΥΠΗΡΕΤΗΣΗΣ
+
+function selectServiceLocation(index) {
+
+    const location = serviceLocations[index];
+    if (!location) return;
+
+    showLocationCard(index);
+
+    document.getElementById('selectedLocationText').textContent =
+        location.shortAddress;
+    document.getElementById('selectedLocationCard').style.display = 'block';
+}
+
+// ΑΝΑΖΗΤΗΣΗ ΣΤΑ ΔΥΟ ΣΗΜΕΙΑ
+
+function searchLocations() {
+
+    const search = document.getElementById('mapSearch').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#locationTrack .location-card');
+
+    if (search === '') {
+        showLocationCard(0);
+        return;
+    }
+
+    let foundIndex = -1;
+
+    cards.forEach((card, index) => {
+        if (card.innerText.toLowerCase().includes(search)) {
+            foundIndex = index;
+        }
+    });
+
+    if (foundIndex !== -1) {
+        showLocationCard(foundIndex);
+    }
+}
+
+</script>
+
+</body>
+</html>
+
