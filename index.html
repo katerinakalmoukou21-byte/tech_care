@@ -1,9 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="el">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tech Care</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin="">
 
 <style>
 * {
@@ -35,7 +39,6 @@ body {
 }
 
 /* STATUS BAR */
-
 .status-bar {
     height: 65px;
     flex-shrink: 0;
@@ -72,7 +75,6 @@ body {
 }
 
 /* SCREENS */
-
 .screen {
     display: none;
     flex: 1;
@@ -118,7 +120,6 @@ body {
 }
 
 /* HOME */
-
 .home-subtitle {
     color: #477BB9;
     font-size: 22px;
@@ -173,7 +174,6 @@ body {
 }
 
 /* SERVICES */
-
 .services-intro {
     font-size: 15px;
     line-height: 1.35;
@@ -223,7 +223,6 @@ body {
 }
 
 /* REQUEST */
-
 .form-section {
     margin-bottom: 20px;
 }
@@ -308,7 +307,6 @@ textarea.form-control {
 }
 
 /* MAP */
-
 .search-box {
     background: #fff;
     border-radius: 12px;
@@ -339,11 +337,96 @@ textarea.form-control {
     background: #E9F0E8;
 }
 
-.map-container iframe {
+.map-container #techCareMap {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 280px;
+    z-index: 1;
+    background: #e9f0e8;
+}
+
+/* Εμφάνιση πλακιδίων OpenStreetMap */
+#techCareMap .leaflet-tile-pane {
+    opacity: 1;
+}
+
+#techCareMap .leaflet-tile {
+    visibility: visible;
+}
+
+/* Κουμπιά zoom κάτω δεξιά */
+.map-zoom-controls {
+    position: absolute;
+    right: 12px;
+    bottom: 60px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.map-zoom-controls button,
+.map-location-button {
+    width: 40px;
+    height: 40px;
     border: 0;
-    display: block;
+    border-radius: 11px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 2px 7px rgba(0,0,0,.18);
+    font-size: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-location-button {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 500;
+    color: #477BB9;
+    font-size: 20px;
+}
+
+.map-zoom-controls button:active,
+.map-location-button:active {
+    transform: scale(.96);
+}
+
+.leaflet-container {
+    font-family: Inter, Arial, sans-serif;
+}
+
+.leaflet-popup-content {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.tech-marker {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #477BB9;
+    border-radius: 50% 50% 50% 0;
+    background: #fff;
+    transform: rotate(-45deg);
+    box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    position: relative;
+}
+
+.tech-marker::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #477BB9;
+    border-radius: 50%;
+    top: 8px;
+    left: 8px;
 }
 
 .location-carousel {
@@ -368,7 +451,7 @@ textarea.form-control {
     box-sizing: border-box;
 }
 
-/* ΕΙΚΟΝΙΔΙΑ ΚΑΡΤΑΣ ΣΗΜΕΙΟΥ - 16x16 PX ΟΠΩΣ ΣΤΟ FIGMA */
+/* ΕΙΚΟΝΙΔΙΑ ΚΑΡΤΑΣ ΣΗΜΕΙΟΥ */
 .location-card-icon {
     width: 16px;
     height: 16px;
@@ -454,7 +537,6 @@ textarea.form-control {
 }
 
 /* BOTTOM NAVIGATION */
-
 .bottom-nav {
     height: 76px;
     flex-shrink: 0;
@@ -501,7 +583,6 @@ textarea.form-control {
 }
 
 /* SMALL SCREENS */
-
 @media (max-height: 650px) {
     .status-bar {
         height: 55px;
@@ -511,7 +592,8 @@ textarea.form-control {
         height: 65px;
         margin-bottom: 12px;
     }
-        .screen {
+
+    .screen {
         padding-top: 3px;
     }
 }
@@ -543,7 +625,7 @@ textarea.form-control {
                 <path d="M22 10V14"/>
                 <rect x="4" y="8" width="13" height="8" rx="1" fill="#333"/>
             </svg>
-                    </div>
+        </div>
     </div>
 
     <!-- HOME SCREEN -->
@@ -596,7 +678,15 @@ textarea.form-control {
             </button>
 
             <button class="home-card" onclick="showScreen('map')">
-                <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="23" height="23" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+                <span class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" width="23" height="23"
+                         aria-hidden="true">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                </span>
                 <span>
                     <div class="card-title">Σημεία εξυπηρέτησης</div>
                     <div class="card-description">Βρες τεχνική υποστήριξη</div>
@@ -785,14 +875,18 @@ textarea.form-control {
         </div>
 
         <div class="map-container">
-            <iframe
-                id="techCareMap"
-                src="https://maps.google.com/maps?q=Peristeri%20Kifisou%20130%20Greece&output=embed"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen
-                title="Χάρτης σημείου εξυπηρέτησης Tech Care">
-            </iframe>
+            <div id="techCareMap" role="application"
+                 aria-label="Διαδραστικός χάρτης σημείων εξυπηρέτησης"></div>
+
+            <div class="map-zoom-controls" aria-label="Μεγέθυνση χάρτη">
+                <button type="button" onclick="zoomTechMap(1)" aria-label="Μεγέθυνση">+</button>
+                <button type="button" onclick="zoomTechMap(-1)" aria-label="Σμίκρυνση">−</button>
+            </div>
+
+            <button type="button" class="map-location-button"
+                    onclick="resetTechMapView()"
+                    aria-label="Εμφάνιση όλων των σημείων"
+                    title="Εμφάνιση όλων των σημείων">⊕</button>
         </div>
 
         <div class="location-carousel">
@@ -800,9 +894,33 @@ textarea.form-control {
 
                 <!-- ΠΡΩΤΟ ΣΗΜΕΙΟ ΕΞΥΠΗΡΕΤΗΣΗΣ -->
                 <div class="location-card">
-                    <h3><svg class="location-card-icon location-tool-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/><path d="m3.1 12.9.1-.1"/></svg>Κέντρο τεχνικής εξυπηρέτησης 1</h3>
-                    <p><svg class="location-card-icon location-pin-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>Λεωφ. Κηφισού 130, Περιστέρι</p>
-                    <p><svg class="location-card-icon location-clock-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.3v4l2.7 1.6"/></svg>Δευτέρα – Παρασκευή, 8:00 - 18:00</p>
+                    <h3>
+                        <svg class="location-card-icon location-tool-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/>
+                            <path d="m3.1 12.9.1-.1"/>
+                        </svg>
+                        Κέντρο τεχνικής εξυπηρέτησης 1
+                    </h3>
+
+                    <p>
+                        <svg class="location-card-icon location-pin-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/>
+                            <circle cx="8" cy="6.5" r="1.7"/>
+                        </svg>
+                        Λεωφ. Κηφισού 130, Περιστέρι
+                    </p>
+
+                    <p>
+                        <svg class="location-card-icon location-clock-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <circle cx="8" cy="8" r="6.2"/>
+                            <path d="M8 4.3v4l2.7 1.6"/>
+                        </svg>
+                        Δευτέρα – Παρασκευή, 8:00 - 18:00
+                    </p>
+
                     <span class="location-status">● Διαθέσιμο</span>
 
                     <div class="location-actions">
@@ -817,9 +935,33 @@ textarea.form-control {
 
                 <!-- ΔΕΥΤΕΡΟ ΣΗΜΕΙΟ ΕΞΥΠΗΡΕΤΗΣΗΣ -->
                 <div class="location-card">
-                    <h3><svg class="location-card-icon location-tool-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/><path d="m3.1 12.9.1-.1"/></svg>Κέντρο τεχνικής εξυπηρέτησης 2</h3>
-                    <p><svg class="location-card-icon location-pin-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/><circle cx="8" cy="6.5" r="1.7"/></svg>Κ. Βάρναλη 76-78, Πετρούπολη</p>
-                    <p><svg class="location-card-icon location-clock-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.3v4l2.7 1.6"/></svg>Δευτέρα – Παρασκευή, 8:00 - 18:00</p>
+                    <h3>
+                        <svg class="location-card-icon location-tool-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M14.1 3.2a4.1 4.1 0 0 1-5.4 5.4l-5.5 5.5a1.4 1.4 0 0 1-2-2l5.5-5.5a4.1 4.1 0 0 1 5.4-5.4L9.9 3.4l2.7 2.7 1.5-2.9Z"/>
+                            <path d="m3.1 12.9.1-.1"/>
+                        </svg>
+                        Κέντρο τεχνικής εξυπηρέτησης 2
+                    </h3>
+
+                    <p>
+                        <svg class="location-card-icon location-pin-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M13 6.5c0 4.1-5 8-5 8s-5-3.9-5-8a5 5 0 1 1 10 0Z"/>
+                            <circle cx="8" cy="6.5" r="1.7"/>
+                        </svg>
+                        Κ. Βάρναλη 76-78, Πετρούπολη
+                    </p>
+
+                    <p>
+                        <svg class="location-card-icon location-clock-icon"
+                             viewBox="0 0 16 16" aria-hidden="true">
+                            <circle cx="8" cy="8" r="6.2"/>
+                            <path d="M8 4.3v4l2.7 1.6"/>
+                        </svg>
+                        Δευτέρα – Παρασκευή, 8:00 - 18:00
+                    </p>
+
                     <span class="location-status">● Διαθέσιμο</span>
 
                     <div class="location-actions">
@@ -840,13 +982,16 @@ textarea.form-control {
             <button type="button" class="location-dot active"
                 id="locationDot0" aria-label="Πρώτο σημείο"
                 onclick="showLocationCard(0)"></button>
+
             <button type="button" class="location-dot"
                 id="locationDot1" aria-label="Δεύτερο σημείο"
                 onclick="showLocationCard(1)"></button>
         </div>
 
-        <div class="form-message" id="selectedLocationCard" style="display:none;">
-            Επιλέχθηκε: <span id="selectedLocationText"></span>
+        <div class="form-message" id="selectedLocationCard"
+             style="display:none;">
+            Επιλέχθηκε:
+            <span id="selectedLocationText"></span>
         </div>
 
     </main>
@@ -868,13 +1013,29 @@ textarea.form-control {
 
         <button class="nav-item" id="nav-request"
             onclick="showScreen('request')">
-            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9zM8.5 12h7M8.5 16h7"/></svg></span>
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="21" height="21" aria-hidden="true">
+                    <rect x="5" y="4" width="14" height="17" rx="2"/>
+                    <path d="M9 4.5h6v3H9zM8.5 12h7M8.5 16h7"/>
+                </svg>
+            </span>
             <span>Αιτήματα</span>
         </button>
 
         <button class="nav-item" id="nav-map"
             onclick="showScreen('map')">
-            <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="21" height="21" aria-hidden="true">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="2.5"/>
+                </svg>
+            </span>
             <span>Χάρτης</span>
         </button>
 
@@ -883,6 +1044,13 @@ textarea.form-control {
     <div class="home-indicator"></div>
 
 </div>
+
+<!-- LEAFLET LIBRARY -->
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+</script>
 
 <script>
 
@@ -901,6 +1069,18 @@ function showScreen(screenName) {
     });
 
     document.getElementById('nav-' + screenName).classList.add('active');
+
+    // Ο Leaflet χρειάζεται επανυπολογισμό όταν εμφανίζεται η οθόνη του χάρτη.
+    if (screenName === 'map') {
+        if (!techMap) initializeTechMap();
+
+        setTimeout(() => {
+            if (techMap) {
+                techMap.invalidateSize(true);
+                resetTechMapView();
+            }
+        }, 250);
+    }
 }
 
 // ΜΕΤΑΒΑΣΗ ΑΠΟ ΥΠΗΡΕΣΙΑ ΣΕ ΑΙΤΗΜΑ
@@ -948,38 +1128,139 @@ const serviceLocations = [
     }
 ];
 
-// ΕΝΑΛΛΑΓΗ ΚΑΡΤΑΣ ΚΑΙ ΔΙΕΥΘΥΝΣΗΣ ΧΑΡΤΗ
+// ΔΙΑΔΡΑΣΤΙΚΟΣ ΧΑΡΤΗΣ LEAFLET + OPENSTREETMAP
+
+let techMap;
+let techMarkers = [];
+
+const serviceCoordinates = [
+    // Ενδεικτικές συντεταγμένες για τα δύο σημεία εξυπηρέτησης
+    [38.0070, 23.6920],
+    [38.0414, 23.6840]
+];
+
+function createTechMarkerIcon() {
+    return L.divIcon({
+        className: '',
+        html: '<div class="tech-marker"></div>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -28]
+    });
+}
+
+function initializeTechMap() {
+    if (techMap) return;
+
+    techMap = L.map('techCareMap', {
+        zoomControl: false,
+        scrollWheelZoom: false,
+        tap: true
+    }).setView([38.0240, 23.6880], 13);
+
+    // Βασικός χάρτης OpenStreetMap
+    // Αν ο διακομιστής πλακιδίων OSM δεν είναι διαθέσιμος,
+    // ενεργοποιείται αυτόματα εναλλακτικός χάρτης με δεδομένα OpenStreetMap.
+    let fallbackActivated = false;
+
+    const osmTiles = L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            subdomains: 'abc',
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a>'
+        }
+    ).addTo(techMap);
+
+    osmTiles.on('tileerror', function () {
+        if (fallbackActivated) return;
+        fallbackActivated = true;
+
+        techMap.removeLayer(osmTiles);
+
+        // Εναλλακτικά πλακίδια CARTO βασισμένα σε δεδομένα OpenStreetMap.
+        L.tileLayer(
+            'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+            {
+                subdomains: 'abcd',
+                maxZoom: 20,
+                attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
+            }
+        ).addTo(techMap);
+    });
+
+    serviceLocations.forEach((location, index) => {
+        const marker = L.marker(serviceCoordinates[index], {
+            icon: createTechMarkerIcon()
+        }).addTo(techMap);
+
+        marker.bindPopup(
+            '<strong>' + location.name + '</strong><br>' +
+            location.shortAddress
+        );
+
+        marker.on('click', () => showLocationCard(index));
+        techMarkers.push(marker);
+    });
+
+    resetTechMapView();
+}
+
+function zoomTechMap(direction) {
+    if (!techMap) return;
+    techMap.setZoom(techMap.getZoom() + direction);
+}
+
+function resetTechMapView() {
+    if (!techMap) return;
+
+    const bounds = L.latLngBounds(serviceCoordinates);
+
+    techMap.fitBounds(bounds, {
+        padding: [25, 25],
+        maxZoom: 14
+    });
+}
+
+// ΕΝΑΛΛΑΓΗ ΚΑΡΤΑΣ ΚΑΙ ΕΣΤΙΑΣΗ ΣΤΟ ΑΝΤΙΣΤΟΙΧΟ MARKER
 
 function showLocationCard(index) {
-
     if (index < 0 || index >= serviceLocations.length) return;
 
     const track = document.getElementById('locationTrack');
-    const map = document.getElementById('techCareMap');
 
     track.style.transform = 'translateX(-' + (index * 100) + '%)';
 
     document.getElementById('locationDot0')
         .classList.toggle('active', index === 0);
+
     document.getElementById('locationDot1')
         .classList.toggle('active', index === 1);
 
-    const mapAddress = encodeURIComponent(serviceLocations[index].address);
-    map.src = 'https://maps.google.com/maps?q=' + mapAddress + '&output=embed';
+    if (techMap && techMarkers[index]) {
+        techMap.flyTo(serviceCoordinates[index], 15, {
+            animate: true,
+            duration: 0.5
+        });
+
+        techMarkers[index].openPopup();
+    }
 }
 
-// ΑΝΟΙΓΜΑ ΟΔΗΓΙΩΝ ΣΤΟ GOOGLE MAPS
+// ΑΝΟΙΓΜΑ ΤΟΥ ΕΠΙΛΕΓΜΕΝΟΥ ΣΗΜΕΙΟΥ ΣΤΟ OPENSTREETMAP
 
 function openServiceDirections(index) {
-
     const location = serviceLocations[index];
-    if (!location) return;
+    const coordinates = serviceCoordinates[index];
 
-    const destination = encodeURIComponent(location.address);
-    window.open(
-        'https://www.google.com/maps/dir/?api=1&destination=' + destination,
-        '_blank'
-    );
+    if (!location || !coordinates) return;
+
+    const destinationUrl =
+        'https://www.openstreetmap.org/?mlat=' + coordinates[0] +
+        '&mlon=' + coordinates[1] +
+        '#map=17/' + coordinates[0] + '/' + coordinates[1];
+
+    window.open(destinationUrl, '_blank', 'noopener,noreferrer');
 }
 
 // ΕΠΙΛΟΓΗ ΣΗΜΕΙΟΥ ΕΞΥΠΗΡΕΤΗΣΗΣ
@@ -993,36 +1274,35 @@ function selectServiceLocation(index) {
 
     document.getElementById('selectedLocationText').textContent =
         location.shortAddress;
+
     document.getElementById('selectedLocationCard').style.display = 'block';
 }
 
 // ΑΝΑΖΗΤΗΣΗ ΣΤΑ ΔΥΟ ΣΗΜΕΙΑ
 
 function searchLocations() {
-
-    const search = document.getElementById('mapSearch').value.trim().toLowerCase();
-    const cards = document.querySelectorAll('#locationTrack .location-card');
+    const search = document.getElementById('mapSearch')
+        .value.trim().toLowerCase();
 
     if (search === '') {
         showLocationCard(0);
+        resetTechMapView();
         return;
     }
 
-    let foundIndex = -1;
-
-    cards.forEach((card, index) => {
-        if (card.innerText.toLowerCase().includes(search)) {
-            foundIndex = index;
-        }
-    });
+    const foundIndex = serviceLocations.findIndex(location =>
+        (location.name + ' ' + location.address + ' ' +
+         location.shortAddress).toLowerCase().includes(search)
+    );
 
     if (foundIndex !== -1) {
         showLocationCard(foundIndex);
     }
 }
 
+// Ο χάρτης αρχικοποιείται όταν ανοίξει για πρώτη φορά η οθόνη του.
+
 </script>
 
 </body>
 </html>
-
