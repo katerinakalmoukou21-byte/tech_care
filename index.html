@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="el">
 <head>
@@ -171,6 +170,25 @@ body {
 .card-description {
     font-size: 12px;
     line-height: 1.3;
+}
+
+/* ΚΟΥΜΠΙ ΑΙΤΗΜΑΤΟΣ ΣΤΗΝ ΑΡΧΙΚΗ ΟΘΟΝΗ */
+.request-home-button {
+    width: 100%;
+    min-height: 36px;
+    margin-top: 8px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 14px;
+    background: #477BB9;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.request-home-button:active {
+    transform: scale(0.98);
 }
 
 /* SERVICES */
@@ -347,7 +365,6 @@ textarea.form-control {
     background: #e9f0e8;
 }
 
-/* Εμφάνιση πλακιδίων OpenStreetMap */
 #techCareMap .leaflet-tile-pane {
     opacity: 1;
 }
@@ -356,7 +373,6 @@ textarea.form-control {
     visibility: visible;
 }
 
-/* Κουμπιά zoom κάτω δεξιά */
 .map-zoom-controls {
     position: absolute;
     right: 12px;
@@ -450,7 +466,6 @@ textarea.form-control {
     padding: 17px;
     box-sizing: border-box;
 }
-
 /* ΕΙΚΟΝΙΔΙΑ ΚΑΡΤΑΣ ΣΗΜΕΙΟΥ */
 .location-card-icon {
     width: 16px;
@@ -694,6 +709,13 @@ textarea.form-control {
             </button>
 
         </div>
+
+        <!-- ΝΕΟ ΚΟΥΜΠΙ ΑΙΤΗΜΑ ΥΠΟΣΤΗΡΙΞΗΣ -->
+        <button class="request-home-button" type="button"
+                onclick="showScreen('request')">
+            ΑΙΤΗΜΑ ΥΠΟΣΤΗΡΙΞΗΣ
+        </button>
+
     </main>
 
     <!-- SERVICES SCREEN -->
@@ -852,7 +874,6 @@ textarea.form-control {
 
         </form>
     </main>
-
     <!-- MAP SCREEN -->
     <main class="screen" id="map">
 
